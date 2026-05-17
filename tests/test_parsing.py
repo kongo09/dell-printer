@@ -31,6 +31,18 @@ async def test_parsing_with_fake_data(response_information, response_printer_vol
             _validate_print_volume(printer_parser.printVolume)
             _validate_events(printer_parser.events)
 
+def test_extract_information_handles_empty_font(response_information):
+    """Test that fields with empty font tags do not raise None.strip errors."""
+    response_information = response_information.replace(
+        "<font size=-1>\n            </font>", "<font size=-1></font>", 1
+    )
+
+    printer_parser = DellPrinterParser(None, FAKE_TEST_IP)
+    printer_parser._extract_information(response_information)
+
+    assert printer_parser.information.assetTagNumber == ""
+
+
 def _validate_status(status: Status) -> None:
     """Validate status against fixture"""
     assert status.blackLevel == 48

@@ -70,6 +70,9 @@ class DellPrinterParser:
 
     def _strip(self, text) -> str:
         """For whatever reason, BeautifulSoup doesn't do a beautful strip"""
+        if text is None:
+            return ""
+
         text = text.strip()
         if text[-2:] == '\\n':
             text = text[:-2]
